@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: greenops-api-gateway
+  namespace: greenops-platform
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: greenops-api-gateway
+  template:
+    metadata:
+      labels:
+        app: greenops-api-gateway
+    spec:
+      containers:
+      - name: api-gateway
+        image: docker-api-gateway:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 3000
+        env: # <-- C'est bien "env" en Kubernetes !
+        - name: PORT
+          value: "3000"
+        - name: DATABASE_URL
+          value: "postgres://greenuser:greenpassword@greenops-database-service:5432/greenops_db"
+        - name: REDIS_URL
+          value: "redis://greenops-cache-service:6379"
+        - name: JWT_SECRET
+          value: "super_secret_key_pour_les_jwt"

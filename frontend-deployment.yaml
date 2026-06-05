@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: greenops-frontend
+  namespace: greenops-platform
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: greenops-frontend
+  template:
+    metadata:
+      labels:
+        app: greenops-frontend
+    spec:
+      containers:
+      - name: frontend
+        image: docker-frontend:latest
+        imagePullPolicy: IfNotPresent  # <-- K8s va utiliser ton image locale sans bloquer !
+        ports:
+        - containerPort: 80

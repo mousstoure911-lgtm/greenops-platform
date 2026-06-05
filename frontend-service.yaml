@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: greenops-frontend-service
+  namespace: greenops-platform # Toujours dans la même bulle !
+spec:
+  type: NodePort # Permet d'exposer le service sur un port de ton choix
+  selector:
+    app: greenops-frontend # C'est le badge pour cibler les pods du frontend
+  ports:
+    - port: 80         # Le port à l'intérieur du cluster
+      targetPort: 80   # Le port du conteneur
+      nodePort: 32000  # Le port sur ton ordinateur (localhost:32000)
